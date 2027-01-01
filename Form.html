@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f8;
+        margin: 0;
+        padding: 24px;
+      }
+      .card {
+        max-width: 420px;
+        margin: 0 auto;
+        background: #ffffff;
+        border-radius: 8px;
+        padding: 24px;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+      }
+      h1 {
+        font-size: 20px;
+        margin: 0 0 16px;
+      }
+      label {
+        display: block;
+        font-size: 13px;
+        margin: 12px 0 4px;
+        color: #333333;
+      }
+      input, select {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 8px;
+        font-size: 14px;
+        border: 1px solid #cccccc;
+        border-radius: 4px;
+      }
+      button {
+        margin-top: 18px;
+        width: 100%;
+        padding: 10px;
+        font-size: 15px;
+        color: #ffffff;
+        background: #1a73e8;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      button:disabled {
+        background: #9bb8e4;
+        cursor: default;
+      }
+      #message {
+        margin-top: 14px;
+        font-size: 14px;
+        color: #1a5c1a;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Registration</h1>
+
+      <label for="name">Name</label>
+      <input id="name" type="text" placeholder="Your full name">
+
+      <label for="email">Email</label>
+      <input id="email" type="email" placeholder="you@example.com">
+
+      <label for="phone">Phone</label>
+      <input id="phone" type="text" placeholder="03xx-xxxxxxx">
+
+      <label for="course">Course</label>
+      <select id="course">
+        <option value="Web Development">Web Development</option>
+        <option value="Graphic Design">Graphic Design</option>
+        <option value="Digital Marketing">Digital Marketing</option>
+      </select>
+
+      <button id="submit" onclick="submitForm()">Register</button>
+      <div id="message"></div>
+    </div>
+
+    <script>
+      function submitForm() {
+        var button = document.getElementById('submit');
+        var message = document.getElementById('message');
+        var data = {
+          name: document.getElementById('name').value,
+          email: document.getElementById('email').value,
+          phone: document.getElementById('phone').value,
+          course: document.getElementById('course').value
+        };
+
+        button.disabled = true;
+        message.textContent = 'Saving...';
+
+        google.script.run
+          .withSuccessHandler(function (text) {
+            message.textContent = text;
+            button.disabled = false;
+          })
+          .withFailureHandler(function (err) {
+            message.textContent = 'Something went wrong: ' + err.message;
+            button.disabled = false;
+          })
+          .saveRegistration(data);
+      }
+    </script>
+  </body>
+</html>
